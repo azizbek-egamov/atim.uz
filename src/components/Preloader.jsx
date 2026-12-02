@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import seal from '../assets/img/logo-seal.jpg'
 
 const MIN_MS = 1300 // keep the loader visible long enough to read as intentional
@@ -6,6 +7,7 @@ const MAX_MS = 6000 // never block the site if something hangs
 const FADE_MS = 500
 
 export default function Preloader() {
+  const { t } = useTranslation()
   const [phase, setPhase] = useState('show') // show -> hide -> gone
 
   useEffect(() => {
@@ -39,7 +41,7 @@ export default function Preloader() {
 
   if (phase === 'gone') return null
   return (
-    <div className={`preloader${phase === 'hide' ? ' hide' : ''}`} role="status" aria-label="Loading">
+    <div className={`preloader${phase === 'hide' ? ' hide' : ''}`} role="status" aria-label={t('aria_loading')}>
       <div className="preloader-inner">
         <img src={seal} alt="" />
         <b>ATIM</b>

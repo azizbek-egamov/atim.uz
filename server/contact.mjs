@@ -109,6 +109,7 @@ export async function handleContact(req, res) {
   const name = clean(data.name, LIMITS.name)
   const contact = clean(data.contact, LIMITS.contact)
   const message = clean(data.message, LIMITS.message)
+  const subject = clean(data.subject, 100)
   if (!name || !contact || !message) return json(res, 422, { ok: false, error: 'validation' })
 
   const lang = LANGS[data.lang] || '—'
@@ -118,11 +119,12 @@ export async function handleContact(req, res) {
     '',
     `👤 <b>Ism:</b> ${escapeHtml(name)}`,
     `📞 <b>Aloqa:</b> ${escapeHtml(contact)}`,
+    subject ? `📌 <b>Mavzu:</b> ${escapeHtml(subject)}` : '',
     `🌐 <b>Sayt tili:</b> ${lang}`,
     `🕒 ${escapeHtml(time)}`,
     '',
     `💬 ${escapeHtml(message)}`,
-  ].join('\n')
+  ].filter(Boolean).join('\n')
 
   try {
     const tg = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {

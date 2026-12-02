@@ -12,12 +12,17 @@ export default function About() {
         <div className="section-intro">
           <Reveal><Eyebrow dark>{t('about_kicker')}</Eyebrow></Reveal>
           <Reveal delay={100}><h2><Rich k="about_title" /></h2></Reveal>
-          <Reveal variant="zoom" delay={200}><img className="about-photo" src={office} alt="" loading="lazy" /></Reveal>
+          <Reveal variant="zoom" delay={200}><img className="about-photo" src={office} alt={t('about_photo_alt')} loading="lazy" /></Reveal>
         </div>
         <Reveal variant="right" delay={150} className="about-copy">
           <p className="lead">{t('about_lead')}</p>
           <p>{t('about_text')}</p>
-          <a className="under-link" href="#contact">{t('about_link')} <span>↗</span></a>
+          <div className="about-director">
+            <span>{t('about_director')}</span>
+          </div>
+          <div>
+            <a className="under-link" href="#contact">{t('about_link')} <span>↗</span></a>
+          </div>
         </Reveal>
       </div>
       <div className="container metrics">

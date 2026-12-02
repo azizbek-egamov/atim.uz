@@ -16,8 +16,12 @@ export default function Footer() {
         <a href="#home" className="back-top">↑ {t('top')}</a>
       </div>
       <div className="container footer-legal">
-        <span>© {YEAR} ATIM. {t('rights')}</span>
-        <span>{t('footer_legal')}</span>
+        <div className="footer-line1">
+          <span>{t('footer_copyright', { year: YEAR })}</span>
+        </div>
+        <div className="footer-line2">
+          <small>{t('footer_disclaimer')}</small>
+        </div>
       </div>
     </footer>
   )

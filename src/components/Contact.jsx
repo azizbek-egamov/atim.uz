@@ -9,22 +9,37 @@ import Eyebrow from './Eyebrow'
 // Override with VITE_FORM_ENDPOINT only if the API is hosted elsewhere.
 const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT || '/api/contact'
 
+const SUBJECT_KEYS = [
+  'subject_ai',
+  'subject_colo',
+  'subject_invest',
+  'subject_supply',
+  'subject_other',
+]
+
 export default function Contact() {
   const { t, i18n } = useTranslation()
   const [status, setStatus] = useState('idle')
+  const [subjectKey, setSubjectKey] = useState(SUBJECT_KEYS[0])
 
   const onSubmit = async (e) => {
     e.preventDefault()
     const form = e.currentTarget
     setStatus('sending')
     try {
+      const payload = {
+        ...Object.fromEntries(new FormData(form)),
+        subject: t(subjectKey),
+        lang: i18n.language,
+      }
       const res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), lang: i18n.language }),
+        body: JSON.stringify(payload),
       })
       if (!res.ok) throw new Error(res.status)
       form.reset()
+      setSubjectKey(SUBJECT_KEYS[0])
       setStatus('sent')
     } catch {
       setStatus('error')
@@ -79,6 +94,14 @@ export default function Contact() {
             <label>
               <span>{t('form_phone')}</span>
               <input required name="contact" placeholder={t('ph_contact')} autoComplete="tel" />
+            </label>
+            <label>
+              <span>{t('form_subject')}</span>
+              <select name="subject" value={subjectKey} onChange={(e) => setSubjectKey(e.target.value)}>
+                {SUBJECT_KEYS.map((key) => (
+                  <option key={key} value={key}>{t(key)}</option>
+                ))}
+              </select>
             </label>
             <label>
               <span>{t('form_message')}</span>

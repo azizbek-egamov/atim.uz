@@ -10,7 +10,7 @@ npm run lint
 
 - Languages: UZ / RU / EN — texts in `src/i18n/locales/*.json` (`react-i18next`). Add a key to all three files.
 - Content lists (nav, projects, roadmap, certificates, gallery, emails): `src/data.js`.
-- Images: `src/assets/img/`. Video: `public/media/nukus-atim.mp4` (loaded on demand).
+- Images: `src/assets/img/`. Video: `public/media/atim-turtkul-video.mp4` (loaded on demand).
 
 ## Contact form → Telegram
 

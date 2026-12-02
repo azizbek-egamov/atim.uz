@@ -5,9 +5,10 @@ import { NAV, PHONES } from '../data'
 import seal from '../assets/img/logo-seal.jpg'
 
 export function Brand({ className = '' }) {
+  const { t } = useTranslation()
   return (
     <a className={`brand ${className}`.trim()} href="#home" aria-label="ATIM">
-      <img src={seal} alt="" />
+      <img src={seal} alt={t('logo_alt') || 'ATIM'} />
       <span>
         <b>ATIM</b>
         <small>INVESTMENT &amp; TECHNOLOGY</small>
@@ -62,7 +63,7 @@ export default function Header() {
               <a key={n.id} href={`#${n.id}`} style={{ '--i': i }} onClick={() => setOpen(false)}>{t(n.key)}</a>
             ))}
           </nav>
-          <div className="lang-switch" role="group" aria-label="Language">
+          <div className="lang-switch" role="group" aria-label={t('aria_lang')}>
             {LANGS.map((l) => (
               <button
                 key={l}

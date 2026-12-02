@@ -18,13 +18,13 @@ export default function Roadmap() {
         </Reveal>
         <div className="timeline">
           {ROADMAP.map((r, i) => (
-            <Reveal className={`timeline-item${r.highlight ? ' highlight' : ''}`} key={r.title} delay={(i % 2) * 80}>
+            <Reveal className={`timeline-item${r.highlight ? ' highlight' : ''}`} key={r.id} delay={(i % 2) * 80}>
               <span>0{i + 1}</span>
               <div>
-                <h3>{r.title}</h3>
-                <p>{t(r.text)}</p>
+                <h3>{t(r.titleKey)}</h3>
+                <p>{t(r.textKey)}</p>
               </div>
-              <b>{r.tag}</b>
+              <b>{t(r.tagKey)}</b>
             </Reveal>
           ))}
         </div>

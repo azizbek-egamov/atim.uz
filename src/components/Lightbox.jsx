@@ -256,8 +256,8 @@ export default function Lightbox({ items, index, onIndex, onClose }) {
       <button className="lb-close" aria-label={t('close')} onClick={requestClose}>×</button>
       {count > 1 && (
         <>
-          <button className="lb-nav lb-prev" aria-label="Previous" onClick={() => go(-1)}>←</button>
-          <button className="lb-nav lb-next" aria-label="Next" onClick={() => go(1)}>→</button>
+          <button className="lb-nav lb-prev" aria-label={t('aria_prev')} onClick={() => go(-1)}>←</button>
+          <button className="lb-nav lb-next" aria-label={t('aria_next')} onClick={() => go(1)}>→</button>
           <div className="lb-count">{index + 1} / {count}</div>
         </>
       )}

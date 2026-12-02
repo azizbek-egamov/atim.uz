@@ -15,4 +15,10 @@ const contactApi = (env) => ({
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
   plugins: [react(), contactApi(loadEnv(mode, process.cwd(), ''))],
+  server: {
+    allowedHosts: [
+      'operate-internationally-litigation-orleans.trycloudflare.com',
+      '.trycloudflare.com',
+    ],
+  },
 }))

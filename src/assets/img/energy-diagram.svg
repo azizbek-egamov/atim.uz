@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08182b"/>
+      <stop offset="50%" stop-color="#0c2340"/>
+      <stop offset="100%" stop-color="#07172e"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c9a45b"/>
+      <stop offset="100%" stop-color="#e2c47e"/>
+    </linearGradient>
+    <linearGradient id="flowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c9a45b" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#e2c47e" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#c9a45b" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="360" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Grid Lines -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <line x1="0" y1="60" x2="600" y2="60" />
+    <line x1="0" y1="120" x2="600" y2="120" />
+    <line x1="0" y1="180" x2="600" y2="180" />
+    <line x1="0" y1="240" x2="600" y2="240" />
+    <line x1="0" y1="300" x2="600" y2="300" />
+    <line x1="100" y1="0" x2="100" y2="360" />
+    <line x1="200" y1="0" x2="200" y2="360" />
+    <line x1="300" y1="0" x2="300" y2="360" />
+    <line x1="400" y1="0" x2="400" y2="360" />
+    <line x1="500" y1="0" x2="500" y2="360" />
+  </g>
+
+  <!-- Title / Badge in Diagram -->
+  <text x="300" y="42" fill="#c9a45b" font-family="'Inter Variable', system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="2.5" text-anchor="middle">
+    POWER ARCHITECTURE · TURTKUL SITE
+  </text>
+
+  <!-- Connection Flow Line 1: Grid -> UPS -->
+  <path d="M 160 180 L 230 180" stroke="url(#goldGrad)" stroke-width="2.5" stroke-dasharray="6,4" />
+  <polygon points="230,176 238,180 230,184" fill="#e2c47e" />
+
+  <!-- Connection Flow Line 2: UPS -> Hall -->
+  <path d="M 370 180 L 440 180" stroke="url(#goldGrad)" stroke-width="2.5" stroke-dasharray="6,4" />
+  <polygon points="440,176 448,180 440,184" fill="#e2c47e" />
+
+  <!-- Optional Solar Flow Line: Solar -> UPS (From Top) -->
+  <path d="M 300 105 L 300 135" stroke="#79a8c6" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="4,3" />
+  <polygon points="297,133 300,139 303,133" fill="#79a8c6" />
+
+  <!-- Backup Generator Flow Line (From Bottom) -->
+  <path d="M 300 270 L 300 235" stroke="#79a8c6" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="4,3" />
+  <polygon points="297,237 300,231 303,237" fill="#79a8c6" />
+
+  <!-- 1. NODE: GRID (TARMOQ) -->
+  <g transform="translate(60, 130)">
+    <rect width="100" height="100" rx="6" fill="#0d2543" stroke="#c9a45b" stroke-opacity="0.4" stroke-width="1.5" />
+    <!-- Transmission Tower Icon -->
+    <path d="M 50 25 L 34 80 M 50 25 L 66 80 M 40 45 L 60 45 M 36 65 L 64 65 M 34 80 L 66 80 M 43 45 L 57 65 M 57 45 L 43 65" 
+          stroke="#e2c47e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <circle cx="50" cy="24" r="3" fill="#e2c47e" filter="url(#glow)"/>
+    <text x="50" y="118" fill="#d8e0eb" font-family="'Inter Variable', system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+      POWER GRID
+    </text>
+  </g>
+
+  <!-- 2. NODE: UPS & BACKUP (UPS VA ZAXIRA) -->
+  <g transform="translate(240, 130)">
+    <rect width="120" height="100" rx="6" fill="#102b4a" stroke="#c9a45b" stroke-width="2" filter="url(#glow)"/>
+    <rect width="120" height="100" rx="6" fill="#102b4a" stroke="#c9a45b" stroke-width="1.5"/>
+    
+    <!-- UPS / Battery Inverter Icon -->
+    <rect x="25" y="24" width="70" height="50" rx="3" fill="#07172e" stroke="#e2c47e" stroke-width="1.5"/>
+    <!-- Battery Level Indicator Bars -->
+    <rect x="33" y="34" width="12" height="30" rx="2" fill="#c9a45b"/>
+    <rect x="49" y="34" width="12" height="30" rx="2" fill="#c9a45b"/>
+    <rect x="65" y="34" width="12" height="30" rx="2" fill="#e2c47e"/>
+    <circle cx="90" cy="30" r="3" fill="#48bb78"/>
+    
+    <text x="60" y="118" fill="#e2c47e" font-family="'Inter Variable', system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+      UPS &amp; STORAGE
+    </text>
+  </g>
+
+  <!-- 3. NODE: DATA CENTER HALL (HISOB-KITOB VA SERVERN ZALI) -->
+  <g transform="translate(450, 130)">
+    <rect width="100" height="100" rx="6" fill="#0d2543" stroke="#c9a45b" stroke-opacity="0.4" stroke-width="1.5" />
+    <!-- Server Rack Icon -->
+    <rect x="30" y="22" width="40" height="56" rx="3" fill="#07172e" stroke="#e2c47e" stroke-width="1.5"/>
+    <line x1="34" y1="36" x2="66" y2="36" stroke="#c9a45b" stroke-width="1.5"/>
+    <line x1="34" y1="50" x2="66" y2="50" stroke="#c9a45b" stroke-width="1.5"/>
+    <line x1="34" y1="64" x2="66" y2="64" stroke="#c9a45b" stroke-width="1.5"/>
+    <!-- Blinking status lights -->
+    <circle cx="38" cy="29" r="2" fill="#48bb78"/>
+    <circle cx="44" cy="29" r="2" fill="#48bb78"/>
+    <circle cx="38" cy="43" r="2" fill="#48bb78"/>
+    <circle cx="44" cy="43" r="2" fill="#48bb78"/>
+    <circle cx="38" cy="57" r="2" fill="#48bb78"/>
+    <circle cx="44" cy="57" r="2" fill="#48bb78"/>
+    
+    <text x="50" y="118" fill="#d8e0eb" font-family="'Inter Variable', system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+      COMPUTE HALL
+    </text>
+  </g>
+
+  <!-- Auxiliary: Solar Option (Top Node) -->
+  <g transform="translate(240, 60)">
+    <rect x="15" y="0" width="90" height="36" rx="4" fill="#091e37" stroke="#79a8c6" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="60" y="18" fill="#a0aec0" font-family="'Inter Variable', system-ui, sans-serif" font-size="9" font-weight="600" text-anchor="middle">
+      SOLAR OPTION
+    </text>
+    <text x="60" y="29" fill="#718096" font-family="'Inter Variable', system-ui, sans-serif" font-size="8" text-anchor="middle">
+      150–300 kW
+    </text>
+  </g>
+
+  <!-- Auxiliary: Diesel Backup / Reserve (Bottom Node) -->
+  <g transform="translate(240, 276)">
+    <rect x="15" y="0" width="90" height="36" rx="4" fill="#091e37" stroke="#79a8c6" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="60" y="18" fill="#a0aec0" font-family="'Inter Variable', system-ui, sans-serif" font-size="9" font-weight="600" text-anchor="middle">
+      BACKUP GENSET
+    </text>
+    <text x="60" y="29" fill="#718096" font-family="'Inter Variable', system-ui, sans-serif" font-size="8" text-anchor="middle">
+      N+1 REDUNDANCY
+    </text>
+  </g>
+
+</svg>

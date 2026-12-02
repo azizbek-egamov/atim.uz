@@ -28,7 +28,7 @@ export default function Hero() {
     >
       <div className="hero-slides" aria-hidden="true">
         {SLIDES.map((s, i) => (
-          <img key={s.img} src={s.img} alt="" className={i === index ? 'active' : ''} />
+          <img key={s.img} src={s.img} alt={t(s.altKey)} className={i === index ? 'active' : ''} />
         ))}
       </div>
       <div className="hero-shade" />
@@ -39,10 +39,10 @@ export default function Hero() {
           <Reveal as="p" delay={240}>{t('hero_text')}</Reveal>
           <Reveal className="hero-actions" delay={360}>
             <a className="btn btn-gold" href="#projects">{t('hero_cta')} <span>↗</span></a>
-            <a className="text-link" href="#about">{t('hero_more')} <span>→</span></a>
+            <a className="text-link" href="#ai-clients">{t('hero_more')} <span>→</span></a>
           </Reveal>
           <Reveal className="hero-facts" delay={480}>
-            {[1, 2].map((n) => (
+            {[1, 2, 3, 4].map((n) => (
               <div key={n}>
                 <strong>{t(`fact${n}_v`)}</strong>
                 <span>{t(`fact${n}`)}</span>
@@ -57,18 +57,18 @@ export default function Hero() {
           <small>{t('hero_visual_note')}</small>
         </div>
         <div className="hero-controls">
-          <button aria-label="Previous" onClick={() => go(index - 1)}>←</button>
+          <button aria-label={t('aria_prev')} onClick={() => go(index - 1)}>←</button>
           <div className="dots">
             {SLIDES.map((s, i) => (
               <button
                 key={s.img}
-                aria-label={`Slide ${i + 1}`}
+                aria-label={t('aria_slide', { n: i + 1 })}
                 className={i === index ? 'active' : ''}
                 onClick={() => go(i)}
               />
             ))}
           </div>
-          <button aria-label="Next" onClick={() => go(index + 1)}>→</button>
+          <button aria-label={t('aria_next')} onClick={() => go(index + 1)}>→</button>
         </div>
       </Reveal>
     </section>

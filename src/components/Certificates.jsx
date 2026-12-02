@@ -24,7 +24,7 @@ export default function Certificates() {
           {CERTS.map((c, i) => (
             <Reveal variant="zoom" delay={150 + i * 150} className="cert-card" key={c.title}>
               <button className="cert-thumb" onClick={() => setZoom(i)}>
-                <img src={c.img} alt={t(c.title)} loading="lazy" />
+                <img src={c.img} alt={t(c.altKey)} loading="lazy" />
               </button>
               <div className="cert-info">
                 <span className="doc-icon">0{i + 1}</span>
@@ -33,9 +33,12 @@ export default function Certificates() {
                   <small>{t(c.meta)}</small>
                 </div>
               </div>
-              <button className="cert-view" onClick={() => setZoom(i)}>
+              <a
+                className="cert-view"
+                href={`mailto:info@atim.uz?subject=${encodeURIComponent(t('cert_mailto_subject'))}`}
+              >
                 {t('cert_view')} ↗
-              </button>
+              </a>
             </Reveal>
           ))}
         </div>
